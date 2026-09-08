@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 
 <head>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
@@ -260,7 +260,7 @@
         </header>
 
         <div id="about" class="about-section animate-on-load delay-4">
-            <h2>About</h2>
+            <h2>About Me</h2>
             <p>Hello, I'm Arda. I am a 3rd-year Computer Engineering student at Kayseri University, focusing on Cybersecurity.</p>
         </div>
 
@@ -271,18 +271,18 @@
                 <div class="project-card chess-card animate-on-load delay-6">
                     <div class="chess-card-image"><div class="chess-board-mini" id="miniBoard"></div><span class="chess-float">♟</span></div>
                     <div class="card-content">
-                        <h3 style="color: #d4a843;">Satranç</h3>
-                        <p>Tarayıcıda oynanabilen tam özellikli satranç oyunu. Şah, mat, pat, en passant ve piyon terfisi destekli.</p>
+                        <h3 style="color: #d4a843;">Chess</h3>
+                        <p>A fully featured browser-based chess game. Supports check, checkmate, stalemate, en passant, and pawn promotion.</p>
                         <a href="satranc.html" class="btn-chess"><i class="fas fa-chess"></i> Play Now</a>
                     </div>
                 </div>
-                <!-- Snake Game -->
+                <!-- Snake -->
                 <div class="project-card snake-card animate-on-load delay-7">
                     <div class="snake-card-image"><div class="snake-grid-mini" id="snakeGrid"></div><span class="snake-float">🐍</span></div>
                     <div class="card-content">
-                        <h3 style="color: #50dd50;">Yılan Oyunu</h3>
-                        <p>Klasik yılan oyununun modern versiyonu. Seviye sistemi, hız artışı ve yüksek skor takibiyle tarayıcıda oyna.</p>
-                        <a href="yilan.html" class="btn-snake"><i class="fas fa-gamepad"></i> Hemen Oyna</a>
+                        <h3 style="color: #50dd50;">Snake Game</h3>
+                        <p>A modern take on the classic snake game. Play in your browser with a level system, speed increases, and high score tracking.</p>
+                        <a href="yilan.html" class="btn-snake"><i class="fas fa-gamepad"></i> Play Now</a>
                     </div>
                 </div>
                 <!-- GridWar -->
@@ -290,15 +290,15 @@
                     <div class="gridwar-card-image"><div class="gridwar-mini" id="gridwarMini"></div><span class="gridwar-float">⚔️</span></div>
                     <div class="card-content">
                         <h3 style="color: #00e5ff;">GridWar</h3>
-                        <p>Blokları ızgaraya yerleştir, satır ve sütunları doldur, temizle! 28 parça çeşidi, kombo sistemi ve online multiplayer.</p>
-                        <a href="gridwar.html" class="btn-gridwar"><i class="fas fa-th"></i> Hemen Oyna</a>
+                        <p>Place blocks on the grid, fill rows and columns, and clear them! Features 28 piece types, a combo system, and online multiplayer.</p>
+                        <a href="gridwar.html" class="btn-gridwar"><i class="fas fa-th"></i> Play Now</a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ══ SERTİFİKA TAB ══ -->
+    <!-- ══ CERTIFICATE TAB ══ -->
     <div id="certTab" class="cert-tab">
         <div class="cert-tab-header">
             <div class="cert-tab-title">🏆 <span>My Certificates</span></div>
@@ -309,70 +309,70 @@
             <div class="cert-grid" id="certGrid">
                 <div class="cert-loading">
                     <div class="cert-loading-spinner"></div>
-                    <span>Loading Certificates…</span>
+                    <span>Loading certificates...</span>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ══ SERTİFİKA DETAY MODALI ══ -->
+    <!-- ══ CERTIFICATE DETAILS MODAL ══ -->
     <div id="certModal" class="modal-overlay" onclick="closeModal(event)">
         <div class="modal-content" onclick="event.stopPropagation()">
             <span class="modal-close" onclick="closeModal()">&times;</span>
             <div class="modal-left">
-                <img id="modalImg" src="" alt="Sertifika Görseli">
+                <img id="modalImg" src="" alt="Certificate Image">
             </div>
             <div class="modal-right">
                 <h2 id="modalTitle">Certificate Title</h2>
-                <h4 id="modalIssuer">Kurum</h4>
+                <h4 id="modalIssuer">Issuer / Organization</h4>
                 <p class="modal-date" id="modalDate">Date</p>
                 <div class="modal-desc" id="modalDesc">
-                    Description text will appear here
+                    Description text will appear here.
                 </div>
                 <div id="modalTags" class="cert-tags"></div>
                 <a href="#" id="modalLink" target="_blank" class="cert-verify-btn" style="display:none;">
-                    <i class="fas fa-external-link-alt"></i> Doğrula
+                    <i class="fas fa-external-link-alt"></i> Verify
                 </a>
             </div>
         </div>
     </div>
 
     <div id="contact" class="contact-section animate-on-load delay-11">
-        <h2 style="color: var(--text-color);">İletişim</h2>
-        <p style="color: var(--text-muted);">Projelerim hakkında konuşmak veya iş birliği yapmak için ulaşabilirsiniz.</p>
+        <h2 style="color: var(--text-color);">Contact</h2>
+        <p style="color: var(--text-muted);">Feel free to reach out to discuss my projects or for collaboration.</p>
         <div class="social-links">
             <a href="https://github.com/Arda0842" target="_blank" class="social-btn github"><i class="fab fa-github"></i></a>
             <a href="https://www.linkedin.com/in/arda-akçay/" target="_blank" class="social-btn linkedin"><i class="fab fa-linkedin"></i></a>
             <a href="mailto:ardaakcay591@gmail.com" class="social-btn email"><i class="fas fa-envelope"></i></a>
         </div>
-        <footer>&copy; 2026 Arda | Tüm hakları saklıdır.</footer>
+        <footer>&copy; 2026 Arda | All rights reserved.</footer>
     </div>
 
     <script>
         /* ══════════════════════════════════════════════════════════════════
-           SERTİFİKA SİSTEMİ (GÜNCELLENDİ)
+           CERTIFICATE SYSTEM (UPDATED)
            ─────────────────────────────────────────────────────────────────
-           Sertifikalar ve sağda yazacak metinler JSON dosyalarından okunur.
-           Resimler repodaki "sertifikalar/1.png", "2.png" olarak aranır.
+           Certificates and descriptions are read from JSON files.
+           Images are searched as "sertifikalar/1.png", "2.png" in the repo.
            
-           Örnek JSON Dosyası İçeriği (/sertifikalar/1.json):
+           Example JSON File Content (/sertifikalar/1.json):
            {
-             "title"  : "Veri Yapıları ve Algoritmalar",
+             "title"  : "Data Structures and Algorithms",
              "issuer" : "Google Developer Groups",
-             "date"   : "Nisan 2026",
-             "description": "Bu eğitim kampında sıfırdan ileri seviyeye algoritmik düşünce becerileri, graph teorisi ve dinamik programlama üzerine detaylı çalışmalar yaptık. Proje bazlı ilerlediğimiz bu süreçte...",
-             "tags"   : ["Algoritma", "Problem Çözme"],
-             "link"   : "https://dogrulama-linki.com",
+             "date"   : "April 2026",
+             "description": "In this bootcamp, we extensively studied algorithmic thinking, graph theory, and dynamic programming...",
+             "tags"   : ["Algorithm", "Problem Solving"],
+             "link"   : "https://verification-link.com",
              "image"  : "sertifikalar/1.png" 
            }
            
-           * "image" alanı belirtilmezse otomatik olarak "sertifikalar/{id}.png" denenir.
+           * If the "image" field is not specified, it automatically defaults to "sertifikalar/{id}.png".
            ══════════════════════════════════════════════════════════════════ */
 
         const SERTIFIKA_MAX_DENEME = 30;
         const SERTIFIKA_REPO_BASE  = 'sertifikalar';
 
-        // ── Sekme Geçişi ──
+        // ── Tab Switching ──
         const mainWrapper = document.querySelector('.main-wrapper');
         const contactSect = document.getElementById('contact');
         const certTab     = document.getElementById('certTab');
@@ -392,7 +392,7 @@
             if (target) setTimeout(() => { const el = document.querySelector(target); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 50);
         }
 
-        // Modal Kapatma Atamaları (ESC tuşu)
+        // Close Modal Assignments (ESC key)
         document.addEventListener('keydown', e => {
             if (e.key === 'Escape') {
                 const modal = document.getElementById('certModal');
@@ -401,7 +401,7 @@
             }
         });
 
-        // ── Sertifika Yükleme ──
+        // ── Load Certificates ──
         let certsLoaded = false;
         async function fetchCert(index) {
             try {
@@ -409,7 +409,7 @@
                 if (!res.ok) return null;
                 let cert = await res.json();
                 cert.id = index;
-                // Resim dosyası json içinde verilmemişse varsayılan olarak index.png ata
+                // If the image file is not provided in JSON, assign index.png by default
                 if(!cert.image) cert.image = `${SERTIFIKA_REPO_BASE}/${index}.png`;
                 return cert;
             } catch { return null; }
@@ -419,7 +419,7 @@
             if (certsLoaded) return;
             certsLoaded = true;
             const grid = document.getElementById('certGrid');
-            grid.innerHTML = '<div class="cert-loading"><div class="cert-loading-spinner"></div><span>Sertifikalar yükleniyor…</span></div>';
+            grid.innerHTML = '<div class="cert-loading"><div class="cert-loading-spinner"></div><span>Loading certificates...</span></div>';
             const certs = [];
             for (let i = 1; i <= SERTIFIKA_MAX_DENEME; i++) {
                 const cert = await fetchCert(i);
@@ -436,9 +436,9 @@
             if (certs.length === 0) {
                 grid.innerHTML = `
                     <div class="cert-empty">
-                        <span>📂</span>Sertifika bulunamadı.<br>
+                        <span>📂</span>No certificates found.<br>
                         <small style="color:var(--text-muted);margin-top:8px;display:block;">
-                            <code>sertifikalar/1.json</code> ve <code>1.png</code> formatında dosyaları repoya ekleyin.
+                            Add files in the repo formatted as <code>sertifikalar/1.json</code> and <code>1.png</code>.
                         </small>
                     </div>`;
                 statsBar.innerHTML = ''; filterBar.innerHTML = ''; return;
@@ -448,10 +448,10 @@
             const allTags = [...new Set(certs.flatMap(c => c.tags || []))];
 
             statsBar.innerHTML = `
-                <div class="cert-stat"><span class="cert-stat-val">${certs.length}</span><span class="cert-stat-lbl">Sertifika</span></div>
-                <div class="cert-stat"><span class="cert-stat-val">${institutions.length}</span><span class="cert-stat-lbl">Kurum</span></div>`;
+                <div class="cert-stat"><span class="cert-stat-val">${certs.length}</span><span class="cert-stat-lbl">Certificates</span></div>
+                <div class="cert-stat"><span class="cert-stat-val">${institutions.length}</span><span class="cert-stat-lbl">Issuers</span></div>`;
 
-            filterBar.innerHTML = `<button class="cert-filter-btn active" onclick="filterCerts('Tümü',this)">Tümü</button>`;
+            filterBar.innerHTML = `<button class="cert-filter-btn active" onclick="filterCerts('All',this)">All</button>`;
             allTags.forEach(tag => { filterBar.innerHTML += `<button class="cert-filter-btn" onclick="filterCerts('${tag}',this)">${tag}</button>`; });
 
             grid.innerHTML = '';
@@ -474,22 +474,22 @@
         function filterCerts(tag, btn) {
             document.querySelectorAll('.cert-filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active');
             document.querySelectorAll('.certificate-card').forEach(card => {
-                if (tag === 'Tümü') card.classList.remove('cert-card-hidden');
+                if (tag === 'All') card.classList.remove('cert-card-hidden');
                 else card.classList.toggle('cert-card-hidden', !(card.dataset.tags || '').includes(tag));
             });
         }
 
-        // ── MODAL FONKSİYONLARI ──
+        // ── MODAL FUNCTIONS ──
         function openModal(cert) {
             document.getElementById('modalImg').src = cert.image;
             document.getElementById('modalTitle').textContent = cert.title;
             document.getElementById('modalIssuer').textContent = cert.issuer;
             document.getElementById('modalDate').textContent = `📅 ${cert.date}`;
             
-            // Eğer description (açıklama) yazılmamışsa uyarı göster
+            // Show a warning if description is not written
             document.getElementById('modalDesc').innerHTML = cert.description 
                 ? cert.description.replace(/\n/g, '<br>') 
-                : "Bu sertifika için henüz bir detay girilmemiş.";
+                : "No details provided for this certificate yet.";
 
             const tagsContainer = document.getElementById('modalTags');
             tagsContainer.innerHTML = (cert.tags || []).map(t => `<span class="cert-tag">${t}</span>`).join('');
@@ -499,18 +499,18 @@
             else { linkBtn.style.display = 'none'; }
 
             document.getElementById('certModal').classList.add('show');
-            document.body.style.overflow = 'hidden'; // Arka planın kaydırılmasını engelle
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
         }
 
         function closeModal(e) {
-            // Eğer parametre yollanmamışsa (çarpıya veya ESC'ye basıldıysa) ya da dışarı tıklanmışsa kapat
+            // Close if no parameter sent (cross or ESC pressed) or clicked outside
             if(!e || e.target === document.getElementById('certModal')) {
                 document.getElementById('certModal').classList.remove('show');
-                document.body.style.overflow = ''; // Scrollu geri aç
+                document.body.style.overflow = ''; // Re-enable scrolling
             }
         }
 
-        // ── Mini Görseller & Efektler ──
+        // ── Mini Visuals & Effects ──
         const mb = document.getElementById('miniBoard');
         for (let r = 0; r < 5; r++) for (let c = 0; c < 8; c++) { const s = document.createElement('div'); s.className = 'ms ' + ((r + c) % 2 === 0 ? 'l' : 'd'); mb.appendChild(s); }
 
@@ -527,7 +527,7 @@
         function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
         const textElement = document.getElementById('typewriter');
-        const phrases = ["Bilgisayar Müh. Öğrencisiyim."];
+        const phrases = ["Computer Engineering Student."];
         let phraseIndex = 0, charIndex = 0, isDeleting = false;
         function type() {
             const cur = phrases[phraseIndex];
