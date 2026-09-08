@@ -246,37 +246,37 @@
     </div>
 
     <nav class="navbar" id="mainNav">
-        <a href="#home"    class="nav-link" onclick="showMain(event,'#home')">Ana Sayfa</a>
-        <a href="#" id="certNavBtn" class="nav-link" onclick="showCerts(event)">🏆 Sertifikalarım</a>
-        <a href="#about"   class="nav-link" onclick="showMain(event,'#about')">Hakkında</a>
-        <a href="#contact" class="nav-link" onclick="showMain(event,'#contact')">İletişim</a>
+        <a href="#home"    class="nav-link" onclick="showMain(event,'#home')">Home</a>
+        <a href="#" id="certNavBtn" class="nav-link" onclick="showCerts(event)">🏆 Certificates</a>
+        <a href="#about"   class="nav-link" onclick="showMain(event,'#about')">About</a>
+        <a href="#contact" class="nav-link" onclick="showMain(event,'#contact')">Contact</a>
     </nav>
 
     <div class="main-wrapper">
         <header id="home">
-            <h1 class="animate-on-load delay-1">Hoşgeldiniz</h1>
-            <span class="role animate-on-load delay-2">Ben bir <span id="typewriter"></span></span>
+            <h1 class="animate-on-load delay-1">Welcome</h1>
+            <span class="role animate-on-load delay-2">I am a <span id="typewriter"></span></span>
             <div class="skills animate-on-load delay-3"></div>
         </header>
 
         <div id="about" class="about-section animate-on-load delay-4">
-            <h2>Hakkımda</h2>
-            <p>Merhaba, ben Arda. Kayseri Üniversitesi'nde Bilgisayar Mühendisliği öğrencisiyim. Siber Güvenlik üzerine çalışıyorum.</p>
+            <h2>About</h2>
+            <p>Hello, I'm Arda. I am a 3rd-year Computer Engineering student at Kayseri University, focusing on Cybersecurity.</p>
         </div>
 
         <div class="container">
-            <h2 class="section-title animate-on-load delay-5">🎮 Oyun Projelerim</h2>
+            <h2 class="section-title animate-on-load delay-5">🎮 Game Projects</h2>
             <div class="projects-grid">
-                <!-- Satranç -->
+                <!-- Chess -->
                 <div class="project-card chess-card animate-on-load delay-6">
                     <div class="chess-card-image"><div class="chess-board-mini" id="miniBoard"></div><span class="chess-float">♟</span></div>
                     <div class="card-content">
                         <h3 style="color: #d4a843;">Satranç</h3>
                         <p>Tarayıcıda oynanabilen tam özellikli satranç oyunu. Şah, mat, pat, en passant ve piyon terfisi destekli.</p>
-                        <a href="satranc.html" class="btn-chess"><i class="fas fa-chess"></i> Hemen Oyna</a>
+                        <a href="satranc.html" class="btn-chess"><i class="fas fa-chess"></i> Play Now</a>
                     </div>
                 </div>
-                <!-- Yılan -->
+                <!-- Snake Game -->
                 <div class="project-card snake-card animate-on-load delay-7">
                     <div class="snake-card-image"><div class="snake-grid-mini" id="snakeGrid"></div><span class="snake-float">🐍</span></div>
                     <div class="card-content">
@@ -301,7 +301,7 @@
     <!-- ══ SERTİFİKA TAB ══ -->
     <div id="certTab" class="cert-tab">
         <div class="cert-tab-header">
-            <div class="cert-tab-title">🏆 <span>Sertifikalarım</span></div>
+            <div class="cert-tab-title">🏆 <span>My Certificates</span></div>
             <div class="cert-stats-bar" id="certStatsBar"></div>
         </div>
         <div class="cert-filter-bar" id="certFilterBar"></div>
@@ -309,7 +309,7 @@
             <div class="cert-grid" id="certGrid">
                 <div class="cert-loading">
                     <div class="cert-loading-spinner"></div>
-                    <span>Sertifikalar yükleniyor…</span>
+                    <span>Loading Certificates…</span>
                 </div>
             </div>
         </div>
@@ -323,11 +323,11 @@
                 <img id="modalImg" src="" alt="Sertifika Görseli">
             </div>
             <div class="modal-right">
-                <h2 id="modalTitle">Sertifika Başlığı</h2>
+                <h2 id="modalTitle">Certificate Title</h2>
                 <h4 id="modalIssuer">Kurum</h4>
-                <p class="modal-date" id="modalDate">Tarih</p>
+                <p class="modal-date" id="modalDate">Date</p>
                 <div class="modal-desc" id="modalDesc">
-                    Açıklama metni buraya gelecek.
+                    Description text will appear here
                 </div>
                 <div id="modalTags" class="cert-tags"></div>
                 <a href="#" id="modalLink" target="_blank" class="cert-verify-btn" style="display:none;">
