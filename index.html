@@ -30,8 +30,7 @@ svg.i{width:18px;height:18px;flex:none}
 
 /* Nav */
 nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
-nav .wrap{display:flex;align-items:center;justify-content:center;height:60px;position:relative}
-#themeBtn{position:absolute;right:24px}
+nav .wrap{display:flex;align-items:center;justify-content:center;height:60px}
 .brand{font-weight:700;letter-spacing:-.02em}
 .brand span{color:var(--accent)}
 .links{display:flex;gap:4px;align-items:center}
@@ -55,9 +54,22 @@ nav .wrap{display:flex;align-items:center;justify-content:center;height:60px;pos
 .hint{display:inline-block;margin-left:14px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:.82rem;font-weight:600;vertical-align:middle;animation:nudge 1.6s ease-in-out infinite;transition:opacity .3s}
 .hint.gone{opacity:0;pointer-events:none}
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
-.reveal{max-height:0;opacity:0;overflow:hidden;transition:max-height .5s ease,opacity .4s ease}
-.reveal.open{max-height:200px;opacity:1}
-.reveal p{color:var(--muted);font-size:1.02rem;max-width:640px;margin-bottom:8px}
+/* Animated theme switch (top-right corner) */
+#ripple{position:fixed;width:1px;height:1px;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%) scale(0)}
+.tswitch{position:fixed;top:13px;right:20px;z-index:10001;width:60px;height:34px;cursor:pointer}
+.tswitch.falling{animation:fall .8s cubic-bezier(.6,-.28,.735,.045) forwards}
+@keyframes fall{to{transform:translateY(calc(100vh - 47px)) rotate(720deg)}}
+.tswitch .track{position:absolute;inset:0;border-radius:34px;background:#e5e7eb;box-shadow:inset 0 0 5px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:space-between;padding:0 8px;transition:background .4s}
+.tswitch .track svg{width:15px;height:15px}
+.tswitch .sun{color:#f39c12}.tswitch .moon{color:#f1c40f}
+.tswitch .knob{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:transform .4s;z-index:2}
+[data-theme="dark"] .tswitch .track{background:#2563eb}
+[data-theme="dark"] .tswitch .knob{transform:translateX(26px)}
+.tswitch:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:34px}
+/* Fade-in on load */
+.fade{opacity:0;transform:translateY(24px);animation:fadeUp .8s cubic-bezier(.25,.46,.45,.94) forwards}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+.d1{animation-delay:.1s}.d2{animation-delay:.3s}.d3{animation-delay:.5s}.d4{animation-delay:.7s}
 .hero .role{font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--muted);max-width:640px}
 .hero .role b{color:var(--text);font-weight:600}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
@@ -147,7 +159,7 @@ footer{padding:32px 0 40px;color:var(--muted);font-size:.85rem;text-align:center
 
 @media (max-width:820px){
   .about{grid-template-columns:1fr}
-  nav .wrap{justify-content:flex-start;padding-right:64px}
+  nav .wrap{justify-content:flex-start;padding-right:96px}
   .links{overflow-x:auto;scrollbar-width:none;gap:0}
   .links::-webkit-scrollbar{display:none}
   .links a{padding:7px 10px;font-size:.9rem;white-space:nowrap}
@@ -175,46 +187,49 @@ footer{padding:32px 0 40px;color:var(--muted);font-size:.85rem;text-align:center
 </svg>
 
 
+<div id="ripple"></div>
+<div class="tswitch" id="tswitch" role="switch" tabindex="0" aria-label="Theme">
+  <div class="track"><svg class="sun"><use href="#i-sun"/></svg><svg class="moon"><use href="#i-moon"/></svg></div>
+  <div class="knob"></div>
+</div>
+
 <nav>
   <div class="wrap">
     <div class="links" id="links">
-      <a href="#top">Home</a>
-      <a href="#about">About</a>
-      <a href="#exp">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#certs">Certificates</a>
-      <a href="#contact">Contact</a>
+      <a href="#top" data-t="nav.home">Home</a>
+      <a href="#about" data-t="nav.about">About</a>
+      <a href="#exp" data-t="nav.exp">Experience</a>
+      <a href="#projects" data-t="nav.projects">Projects</a>
+      <a href="#certs" data-t="nav.certs">Certificates</a>
+      <a href="#contact" data-t="nav.contact">Contact</a>
     </div>
-    <button class="tbtn" id="themeBtn" aria-label="Toggle theme"><svg class="i"><use href="#i-moon"/></svg></button>
   </div>
 </nav>
 
 <main id="top">
   <!-- HERO -->
   <div class="wrap hero">
-    <h1 id="welcome" role="button" tabindex="0" title="Click me!"><span id="wText">Welcome</span><span class="caret"></span></h1><span class="hint" id="hint">👈 Click me</span>
-    <div class="reveal" id="reveal"><p>Nice to meet you! 👋 Scroll down to see what I've been building.</p></div>
-    <p class="role">3rd-year <b>Computer Engineering</b> student at Kayseri University, focused on <b>cybersecurity</b> and building software, automation and AI projects.</p>
-    <div class="cta">
-      <a class="btn primary" href="mailto:ardaakcay591@gmail.com"><svg class="i"><use href="#i-mail"/></svg>Get in touch</a>
+    <div class="fade d1"><h1 id="welcome" role="button" tabindex="0"><span id="wText">Welcome</span><span class="caret"></span></h1><span class="hint" id="hint">👈 Click me</span></div>
+    <div class="cta fade d2">
+      <a class="btn primary" href="mailto:ardaakcay591@gmail.com"><svg class="i"><use href="#i-mail"/></svg><span data-t="hero.contact">Get in touch</span></a>
       <a class="btn" href="https://github.com/Arda0842" target="_blank" rel="noopener"><svg class="i"><use href="#i-github"/></svg>GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/arda-akçay/" target="_blank" rel="noopener"><svg class="i"><use href="#i-linkedin"/></svg>LinkedIn</a>
     </div>
-    <div class="stats">
-      <div class="stat"><b id="statCerts">20+</b><span>Certificates & programs</span></div>
-      <div class="stat"><b>3</b><span>Community & work roles</span></div>
-      <div class="stat"><b id="statProjects">10+</b><span>Projects</span></div>
+    <div class="stats fade d3">
+      <div class="stat"><b id="statCerts">20+</b><span data-t="stat.certs">Certificates & programs</span></div>
+      <div class="stat"><b>4</b><span data-t="stat.exp">Community & work roles</span></div>
+      <div class="stat"><b id="statProjects">10+</b><span data-t="stat.projects">Projects</span></div>
     </div>
   </div>
 
   <!-- ABOUT -->
-  <section id="about">
+  <section id="about" class="fade d4">
     <div class="wrap">
-      <div class="sec-head"><h2>About</h2></div>
+      <div class="sec-head"><h2 data-t="nav.about">About</h2></div>
       <div class="about">
         <div class="card">
-          <p>Hi, I'm <b>Arda Akçay</b>. I work with <b>C#/.NET Core</b>, <b>Python</b> and database/cloud architectures (<b>AWS</b>, <b>Firebase</b>), and I'm building my cybersecurity foundations through trainings and camps. I enjoy turning what I learn into real projects — desktop apps, market-scanning bots, real-time web platforms and browser games.</p>
-          <p>I'm a founding member of the <b>AWS Student Builder Group</b> at Kayseri University and part of the <b>GDG on Campus</b> technical team, helping run events, workshops and talks. I'm looking for internship opportunities where I can grow in the defense industry and engineering.</p>
+          <p data-h="about.p1"></p>
+          <p data-h="about.p2"></p>
           <div class="skills">
             <span class="chip">C</span><span class="chip">C++</span><span class="chip">C#</span><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">JavaScript</span><span class="chip">HTML5 / CSS3</span>
             <span class="chip">ASP.NET Core MVC</span><span class="chip">Entity Framework Core</span><span class="chip">MSSQL</span><span class="chip">Firebase</span><span class="chip">Supabase</span><span class="chip">SQLite</span>
@@ -223,10 +238,10 @@ footer{padding:32px 0 40px;color:var(--muted);font-size:.85rem;text-align:center
         </div>
         <div class="card">
           <ul class="hl">
-            <li><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span><div><b>Cybersecurity</b><small>Trainings from BTK Academy, Akbank Youth Academy and Kayseri IT Academy</small></div></li>
-            <li><span class="ic"><svg class="i"><use href="#i-users"/></svg></span><div><b>AWS & GDG Communities</b><small>AWS Student Builder Group founding member · GDG on Campus technical team</small></div></li>
-            <li><span class="ic"><svg class="i"><use href="#i-trophy"/></svg></span><div><b>TEKNOFEST & TÜBİTAK 2209</b><small>Team projects in progress</small></div></li>
-            <li><span class="ic"><svg class="i"><use href="#i-plane"/></svg></span><div><b>Defense Industry</b><small>ROKETSAN Youth Meetup, Engineering Winter Camp with ASELSAN, ROKETSAN and TEI engineers</small></div></li>
+            <li><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span><div><b data-t="hl.sec">Cybersecurity</b><small data-t="hl.sec.d"></small></div></li>
+            <li><span class="ic"><svg class="i"><use href="#i-users"/></svg></span><div><b data-t="hl.comm">AWS & GDG Communities</b><small data-t="hl.comm.d"></small></div></li>
+            <li><span class="ic"><svg class="i"><use href="#i-trophy"/></svg></span><div><b>TEKNOFEST & TÜBİTAK 2209</b><small data-t="hl.comp.d"></small></div></li>
+            <li><span class="ic"><svg class="i"><use href="#i-plane"/></svg></span><div><b data-t="hl.def">Defense Industry</b><small data-t="hl.def.d"></small></div></li>
           </ul>
         </div>
       </div>
@@ -236,7 +251,7 @@ footer{padding:32px 0 40px;color:var(--muted);font-size:.85rem;text-align:center
   <!-- EXPERIENCE -->
   <section id="exp">
     <div class="wrap">
-      <div class="sec-head"><h2>Experience</h2></div>
+      <div class="sec-head"><h2 data-t="nav.exp">Experience</h2></div>
       <div class="tl" id="tl"></div>
     </div>
   </section>
@@ -244,7 +259,7 @@ footer{padding:32px 0 40px;color:var(--muted);font-size:.85rem;text-align:center
   <!-- PROJECTS -->
   <section id="projects">
     <div class="wrap">
-      <div class="sec-head"><h2>Projects</h2><p>Things I've built and am working on.</p></div>
+      <div class="sec-head"><h2 data-t="nav.projects">Projects</h2><p data-t="proj.sub"></p></div>
       <div class="tabs" id="projTabs"></div>
       <div class="grid" id="projGrid"></div>
     </div>
@@ -253,9 +268,9 @@ footer{padding:32px 0 40px;color:var(--muted);font-size:.85rem;text-align:center
   <!-- CERTIFICATES -->
   <section id="certs">
     <div class="wrap">
-      <div class="sec-head"><h2>Certificates</h2><p>Click a certificate to view and verify it.</p></div>
+      <div class="sec-head"><h2 data-t="nav.certs">Certificates</h2><p data-t="cert.sub"></p></div>
       <div class="tabs" id="certTabs"></div>
-      <div class="grid" id="certGrid"><div class="loading">Loading certificates…</div></div>
+      <div class="grid" id="certGrid"><div class="loading" data-t="cert.loading">Loading…</div></div>
       <div class="more"><button class="btn" id="moreBtn" style="display:none"></button></div>
     </div>
   </section>
@@ -264,8 +279,8 @@ footer{padding:32px 0 40px;color:var(--muted);font-size:.85rem;text-align:center
   <section id="contact">
     <div class="wrap">
       <div class="card contact">
-        <h2>Let's work together</h2>
-        <p>Reach out for internships, projects or community events.</p>
+        <h2 data-t="contact.title">Let's work together</h2>
+        <p data-t="contact.text"></p>
         <div class="cta">
           <a class="btn primary" href="mailto:ardaakcay591@gmail.com"><svg class="i"><use href="#i-mail"/></svg>ardaakcay591@gmail.com</a>
           <a class="btn" href="https://www.linkedin.com/in/arda-akçay/" target="_blank" rel="noopener"><svg class="i"><use href="#i-linkedin"/></svg>LinkedIn</a>
@@ -287,143 +302,235 @@ footer{padding:32px 0 40px;color:var(--muted);font-size:.85rem;text-align:center
       <div class="meta" id="mMeta"></div>
       <p id="mDesc"></p>
       <div class="tags" id="mTags" style="margin-bottom:16px"></div>
-      <a class="btn primary" id="mLink" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>Verify</a>
+      <a class="btn primary" id="mLink" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg><span data-t="cert.verify">Verify</span></a>
     </div>
   </div>
 </div>
 
 <script>
-/* ───────── Experience ───────── */
+/* ═════════ TEXTS (EN / TR) ═════════ */
+const T = {
+  en: {
+    "nav.home":"Home","nav.about":"About","nav.exp":"Experience","nav.projects":"Projects","nav.certs":"Certificates","nav.contact":"Contact",
+    "hint":"👈 Click me","hero.contact":"Get in touch",
+    "stat.certs":"Certificates & programs","stat.exp":"Community & work roles","stat.projects":"Projects",
+    "about.p1":"Hi, I'm <b>Arda Akçay</b>, a 3rd-year Computer Engineering student at Kayseri University. I work with <b>C#/.NET Core</b>, <b>Python</b> and database/cloud architectures (<b>AWS</b>, <b>Firebase</b>), and I'm building my cybersecurity foundations through trainings and camps. I enjoy turning what I learn into real projects — desktop apps, market-scanning bots, real-time web platforms and browser games.",
+    "about.p2":"I'm a founding member of the <b>AWS Student Builder Group</b> at Kayseri University and part of the <b>GDG on Campus</b> technical team, helping run events, workshops and talks. I'm looking for internship opportunities where I can grow in the defense industry and engineering.",
+    "hl.sec":"Cybersecurity","hl.sec.d":"Trainings from BTK Academy, Akbank Youth Academy and Kayseri IT Academy",
+    "hl.comm":"AWS & GDG Communities","hl.comm.d":"AWS Student Builder Group founding member · GDG on Campus technical team",
+    "hl.comp.d":"Foton EV team software unit · TÜBİTAK 2209 project",
+    "hl.def":"Defense Industry","hl.def.d":"ROKETSAN Youth Meetup, Engineering Winter Camp with ASELSAN, ROKETSAN and TEI engineers",
+    "proj.sub":"Things I've built and am working on.",
+    "tab.all":"All","tab.software":"Software","tab.research":"Competitions & Research","tab.games":"Games",
+    "st.soon":"Coming soon","st.wip":"In progress","lnk.play":"Play","lnk.download":"Download","lnk.open":"Open","lnk.github":"View on GitHub",
+    "cert.sub":"Click a certificate to view and verify it.","cert.loading":"Loading certificates…","cert.none":"No certificates found.",
+    "cert.verify":"Verify","cert.more":"Show all","cert.less":"Show less",
+    "c.all":"All","c.sec":"Cybersecurity","c.soft":"Software & AI","c.lead":"Leadership & Community","c.def":"Defense & Engineering","c.fin":"Finance","c.career":"Career & Growth",
+    "edu":"Education",
+    "contact.title":"Let's work together","contact.text":"Reach out for internships, projects or community events."
+  },
+  tr: {
+    "nav.home":"Ana Sayfa","nav.about":"Hakkımda","nav.exp":"Deneyim","nav.projects":"Projeler","nav.certs":"Sertifikalar","nav.contact":"İletişim",
+    "hint":"👈 Tıkla","hero.contact":"İletişime geç",
+    "stat.certs":"Sertifika & program","stat.exp":"Topluluk & iş deneyimi","stat.projects":"Proje",
+    "about.p1":"Merhaba, ben <b>Arda Akçay</b>; Kayseri Üniversitesi Bilgisayar Mühendisliği 3. sınıf öğrencisiyim. <b>C#/.NET Core</b>, <b>Python</b> ve veritabanı/bulut mimarileri (<b>AWS</b>, <b>Firebase</b>) üzerine çalışıyor, siber güvenlik temellerimi eğitim ve kamplarla güçlendiriyorum. Öğrendiklerimi gerçek projelere dönüştürmeyi seviyorum: masaüstü uygulamalardan piyasa tarama botlarına, gerçek zamanlı web platformlarından tarayıcı oyunlarına kadar.",
+    "about.p2":"Kayseri Üniversitesi'nde <b>AWS Student Builder Group</b>'un kurucu üyesiyim ve <b>GDG on Campus</b> teknik ekibinde etkinlik, atölye ve sunumlarda yer alıyorum. Savunma sanayii ve mühendislik alanında kendimi geliştirebileceğim staj fırsatları arıyorum.",
+    "hl.sec":"Siber Güvenlik","hl.sec.d":"BTK Akademi, Akbank Gençlik Akademisi ve Kayseri Bilişim Akademisi eğitimleri",
+    "hl.comm":"AWS & GDG Toplulukları","hl.comm.d":"AWS Student Builder Group kurucu üyesi · GDG on Campus teknik ekip",
+    "hl.comp.d":"Foton elektrikli araç takımı yazılım birimi · TÜBİTAK 2209 projesi",
+    "hl.def":"Savunma Sanayii","hl.def.d":"ROKETSAN Gençlik Buluşması, ASELSAN, ROKETSAN ve TEI mühendisleriyle Mühendislik Kış Kampı",
+    "proj.sub":"Geliştirdiğim ve üzerinde çalıştığım işler.",
+    "tab.all":"Tümü","tab.software":"Yazılım","tab.research":"Yarışma & Araştırma","tab.games":"Oyunlar",
+    "st.soon":"Yakında","st.wip":"Geliştiriliyor","lnk.play":"Oyna","lnk.download":"İndir","lnk.open":"Aç","lnk.github":"GitHub'da incele",
+    "cert.sub":"Görmek ve doğrulamak için bir sertifikaya tıkla.","cert.loading":"Sertifikalar yükleniyor…","cert.none":"Sertifika bulunamadı.",
+    "cert.verify":"Doğrula","cert.more":"Tümünü göster","cert.less":"Daha az göster",
+    "c.all":"Tümü","c.sec":"Siber Güvenlik","c.soft":"Yazılım & AI","c.lead":"Liderlik & Topluluk","c.def":"Savunma & Mühendislik","c.fin":"Finans","c.career":"Kariyer & Gelişim",
+    "edu":"Eğitim",
+    "contact.title":"Birlikte çalışalım","contact.text":"Staj, proje veya topluluk etkinlikleri için bana ulaşabilirsin."
+  }
+};
+const TITLES = { en:["Welcome","I'm Arda Akçay 👋"], tr:["Hoş geldiniz","Ben Arda Akçay 👋"] };
+
+/* ═════════ EXPERIENCE ═════════ */
 const EXP = [
-  {when:"2026 – Present", org:"AWS Student Builder Group – Kayseri University", t:"Founding Member & Audit Board Member",
-   d:"Took part in founding and auditing the community; built real-time web apps with ASP.NET Core MVC and Firebase for its events."},
-  {when:"2024 – 2026", org:"Google Developer Groups on Campus – Kayseri University", t:"Technical Team (Core Team)",
-   d:"Helped organize technical workshops, seminars and community events; gave talks on current technologies such as Gemini and Google AI Studio."},
-  {when:"Mar – Jun 2025", org:"Kayseri University (İŞKUR Youth Program)", t:"Computer Lab Assistant (Part-time)",
-   d:"Responsible for lab upkeep; assembled hardware and physically set up new computers."},
-  {when:"2024 – Present", org:"Kayseri University", t:"B.Sc. Computer Engineering", d:"3rd-year student.", edu:true}
+  {when:{en:"Oct 2026 – Present",tr:"Eki 2026 – Devam ediyor"},
+   en:{org:"Foton Team – Electric Vehicle Team · Kayseri (Hybrid)", t:"Software Unit Member", d:"Working in the software unit of Foton, an electric vehicle team competing in the TEKNOFEST / TÜBİTAK Efficiency Challenge Electric Vehicle Races. The team placed 22nd in the Elektromobil category last season."},
+   tr:{org:"Foton Team – Elektrikli Araç Takımı · Kayseri (Hibrit)", t:"Yazılım Birimi Üyesi", d:"TEKNOFEST / TÜBİTAK Verimlilik Elektrikli Araç Yarışları'nda yarışan Foton elektrikli araç takımının yazılım biriminde görev alıyorum. Takım geçen sezon Elektromobil kategorisinde 22. oldu."}},
+  {when:{en:"2026 – Present",tr:"2026 – Devam ediyor"},
+   en:{org:"AWS Student Builder Group – Kayseri University", t:"Founding Member & Audit Board Member", d:"Took part in founding and auditing the community; built real-time web apps with ASP.NET Core MVC and Firebase for its events."},
+   tr:{org:"AWS Student Builder Group – Kayseri Üniversitesi", t:"Kurucu Üye & Denetim Kurulu Üyesi", d:"Topluluğun kuruluş ve denetim süreçlerinde görev aldım; etkinlikler için ASP.NET Core MVC ve Firebase tabanlı gerçek zamanlı web uygulamaları geliştirdim."}},
+  {when:{en:"2024 – 2026",tr:"2024 – 2026"},
+   en:{org:"Google Developer Groups on Campus – Kayseri University", t:"Technical Team (Core Team)", d:"Helped organize technical workshops, seminars and community events; gave talks on current technologies such as Gemini and Google AI Studio."},
+   tr:{org:"Google Developer Groups on Campus – Kayseri Üniversitesi", t:"Teknik Ekip (Core Team)", d:"Teknik atölyeler, seminerler ve topluluk etkinliklerinin organizasyonunda görev aldım; Gemini ve Google AI Studio gibi güncel teknolojiler üzerine sunumlar yaptım."}},
+  {when:{en:"Mar – Jun 2025",tr:"Mar – Haz 2025"},
+   en:{org:"Kayseri University (İŞKUR Youth Program)", t:"Computer Lab Assistant (Part-time)", d:"Responsible for lab upkeep; assembled hardware and physically set up new computers."},
+   tr:{org:"Kayseri Üniversitesi (İŞKUR Gençlik Programı)", t:"Bilgisayar Laboratuvarı Sorumlusu (Yarı zamanlı)", d:"Laboratuvar düzeninden sorumlu oldum; yeni bilgisayarların donanım montajı ve fiziksel kurulumlarını gerçekleştirdim."}},
+  {when:{en:"2024 – Present",tr:"2024 – Devam ediyor"}, edu:true,
+   en:{org:"Kayseri University", t:"B.Sc. Computer Engineering", d:"3rd-year student."},
+   tr:{org:"Kayseri Üniversitesi", t:"Bilgisayar Mühendisliği (Lisans)", d:"3. sınıf öğrencisi."}}
 ];
 
-/* ───────── Projects ───────── */
+/* ═════════ PROJECTS ═════════ */
 const PROJECTS = [
-  {cat:"research", emoji:"🚦", status:"soon", t:"GIS-Based Driver Warning System",
-   d:"TÜBİTAK 2209 team project: a mobile app that warns drivers about accident black spots, sudden weather changes and landslide/avalanche/flood risks. Pilot region: Kayseri.",
-   tags:["TÜBİTAK 2209","GIS","Mobile"]},
-  {cat:"research", emoji:"⚡", status:"soon", t:"TEKNOFEST Electric Vehicle Races",
-   d:"Working with my team on the International Electric Vehicle Races 2026. Details coming soon.",
-   tags:["TEKNOFEST","EV","Team"]},
-  {cat:"software", emoji:"📈", t:"ARD Finans",
-   d:"AI-powered stock analysis platform with technical indicators (RSI, MACD, Bollinger…), Turkish-language analysis via Groq Llama 3.3, watchlists and email price alerts.",
-   tags:["Python","Streamlit","LLM","Docker"]},
-  {cat:"software", emoji:"🏝️", t:"Desktop Dynamic Island & Game Telemetry",
-   d:"An always-on-top Dynamic Island interface for Windows built in C#. Tracks live game telemetry via Game State Integration (GSI), with RGB themes and a low resource footprint.",
-   tags:["C#","WPF","GSI"]},
-  {cat:"software", emoji:"🔒", status:"wip", t:"Video Sensitive-Data Redactor",
-   d:"An image-processing tool that scans screen recordings for QR codes, personal info, passwords/keys and faces, then exports a redacted copy after review.",
-   tags:["Python","OpenCV","Privacy"]},
-  {cat:"software", emoji:"🤖", t:"TradeForge & Market Scanner Bots",
-   d:"Automation bots that scan US equity and crypto markets for real-time volume/volatility spikes and push live signals via Telegram.",
-   tags:["Python","asyncio","Alpaca API","Binance API","Telegram"]},
-  {cat:"software", emoji:"🧩", link:"BilgiYarismasi/", linkType:"Open", t:"Real-Time Quiz Platform",
-   d:"A Kahoot-style multiplayer web quiz platform with live score sync, used at club events.",
-   tags:["JavaScript","Firebase Realtime DB"]},
-  {cat:"software", emoji:"🌐", t:"Community Web Apps",
-   d:"Real-time web apps built with ASP.NET Core MVC and Firebase for GDG and AWS Student Builder Group events.",
-   tags:["ASP.NET Core MVC","Firebase","C#"]},
-  {cat:"games", emoji:"♟️", link:"satranc.html", linkType:"Play", t:"Chess",
-   d:"Browser-based chess supporting check, checkmate, stalemate, en passant and pawn promotion.", tags:["JavaScript"]},
-  {cat:"games", emoji:"⚔️", link:"gridwar.html", linkType:"Play", t:"GridWar",
-   d:"Place blocks on the grid and clear rows and columns. 28 piece types, a combo system and online multiplayer.", tags:["JavaScript","Multiplayer"]},
-  {cat:"games", emoji:"🐍", link:"yilan.html", linkType:"Play", t:"Snake",
-   d:"A modern take on classic Snake with levels, increasing speed and high-score tracking.", tags:["JavaScript"]},
-  {cat:"games", emoji:"💣", link:"MayinSetup.exe", linkType:"Download", t:"Minesweeper",
-   d:"A desktop Minesweeper game for Windows.", tags:["C#","WinForms"]},
-  {cat:"games", emoji:"🐂", link:"KayseriBoğası.rar", linkType:"Download", t:"Kayseri Bull",
-   d:"A desktop strategy game I built for Windows.", tags:["C#","WinForms"]}
+  {cat:"research", emoji:"🚦", status:"soon", tags:["TÜBİTAK 2209","GIS","Mobile"],
+   en:{t:"GIS-Based Driver Warning System", d:"TÜBİTAK 2209 team project: a mobile app that warns drivers about accident black spots, sudden weather changes and landslide/avalanche/flood risks. Pilot region: Kayseri."},
+   tr:{t:"CBS Tabanlı Sürücü Uyarı Sistemi", d:"TÜBİTAK 2209 takım projesi: kaza kara noktaları, ani hava değişimleri ve heyelan/çığ/sel risklerine karşı sürücüleri uyaran mobil uygulama. Pilot bölge: Kayseri."}},
+  {cat:"research", emoji:"⚡", status:"soon", tags:["TEKNOFEST","Elektromobil","Foton Team"],
+   en:{t:"Foton – Electric Vehicle", d:"Software unit of the Foton electric vehicle team, competing in TEKNOFEST Efficiency Challenge (Elektromobil). The team placed 22nd last season. Details coming soon."},
+   tr:{t:"Foton – Elektrikli Araç", d:"TEKNOFEST Verimlilik Yarışları'nda (Elektromobil) yarışan Foton elektrikli araç takımının yazılım birimindeyim. Takım geçen sezon 22. oldu. Detaylar yakında."}},
+  {cat:"software", emoji:"📈", tags:["Python","Streamlit","LLM","Docker"],
+   en:{t:"ARD Finans", d:"AI-powered stock analysis platform with technical indicators (RSI, MACD, Bollinger…), Turkish-language analysis via Groq Llama 3.3, watchlists and email price alerts."},
+   tr:{t:"ARD Finans", d:"Yapay zekâ destekli borsa analiz platformu: RSI, MACD, Bollinger gibi teknik göstergeler, Groq Llama 3.3 ile Türkçe analiz, izleme listesi ve e-posta fiyat alarmları."}},
+  {cat:"software", emoji:"🏝️", link:"https://github.com/Arda0842/DynamicIsland-Windows", linkType:"github", tags:["C#","WPF","GSI"],
+   en:{t:"Desktop Dynamic Island & Game Telemetry", d:"An always-on-top Dynamic Island interface for Windows built in C#. Tracks live game telemetry via Game State Integration (GSI), with RGB themes and a low resource footprint."},
+   tr:{t:"Masaüstü Dynamic Island & Oyun Telemetrisi", d:"C# ile Always-On-Top mimarisinde Windows için Dynamic Island arayüzü. Game State Integration (GSI) ile canlı oyun telemetrisini anlık takip eder; RGB temalar ve düşük kaynak kullanımı."}},
+  {cat:"software", emoji:"🔒", status:"wip", tags:["Python","OpenCV","Privacy"],
+   en:{t:"Video Sensitive-Data Redactor", d:"An image-processing tool that scans screen recordings for QR codes, personal info, passwords/keys and faces, then exports a redacted copy after review."},
+   tr:{t:"Video Hassas Bilgi Sansürleyici", d:"Ekran kayıtlarını tarayıp QR kod, kişisel bilgi, parola/anahtar ve yüzleri tespit eden, onay sonrası sansürlü kopya üreten görüntü işleme aracı."}},
+  {cat:"software", emoji:"🤖", tags:["Python","asyncio","Alpaca API","Binance API","Telegram"],
+   en:{t:"TradeForge & Market Scanner Bots", d:"Automation bots that scan US equity and crypto markets for real-time volume/volatility spikes and push live signals via Telegram."},
+   tr:{t:"TradeForge & Piyasa Tarayıcı Botlar", d:"ABD borsaları ve kripto piyasalarında anlık hacim/volatilite taraması yapıp Telegram üzerinden canlı sinyal gönderen otomasyon botları."}},
+  {cat:"software", emoji:"🧩", link:"BilgiYarismasi/", linkType:"open", tags:["JavaScript","Firebase Realtime DB"],
+   en:{t:"Real-Time Quiz Platform", d:"A Kahoot-style multiplayer web quiz platform with live score sync, used at club events."},
+   tr:{t:"Gerçek Zamanlı Bilgi Yarışması", d:"Kulüp etkinliklerinde kullanılan, çok oyunculu ve anlık skor senkronizasyonlu Kahoot benzeri web tabanlı yarışma platformu."}},
+  {cat:"software", emoji:"🌐", tags:["ASP.NET Core MVC","Firebase","C#"],
+   en:{t:"Community Web Apps", d:"Real-time web apps built with ASP.NET Core MVC and Firebase for GDG and AWS Student Builder Group events."},
+   tr:{t:"Topluluk Web Uygulamaları", d:"GDG ve AWS Student Builder Group etkinlikleri için ASP.NET Core MVC ve Firebase tabanlı gerçek zamanlı web uygulamaları."}},
+  {cat:"games", emoji:"♟️", link:"satranc.html", linkType:"play", tags:["JavaScript"],
+   en:{t:"Chess", d:"Browser-based chess supporting check, checkmate, stalemate, en passant and pawn promotion."},
+   tr:{t:"Satranç", d:"Şah, mat, pat, geçerken alma ve piyon terfisi kurallarını destekleyen tarayıcı tabanlı satranç."}},
+  {cat:"games", emoji:"⚔️", link:"gridwar.html", linkType:"play", tags:["JavaScript","Multiplayer"],
+   en:{t:"GridWar", d:"Place blocks on the grid and clear rows and columns. 28 piece types, a combo system and online multiplayer."},
+   tr:{t:"GridWar", d:"Blokları ızgaraya yerleştir, satır ve sütunları temizle. 28 parça tipi, kombo sistemi ve çevrim içi çok oyunculu mod."}},
+  {cat:"games", emoji:"🐍", link:"yilan.html", linkType:"play", tags:["JavaScript"],
+   en:{t:"Snake", d:"A modern take on classic Snake with levels, increasing speed and high-score tracking."},
+   tr:{t:"Yılan", d:"Seviye sistemi, artan hız ve rekor takibiyle klasik yılan oyununun modern hali."}},
+  {cat:"games", emoji:"💣", link:"MayinSetup.exe", linkType:"download", tags:["C#","WinForms"],
+   en:{t:"Minesweeper", d:"A desktop Minesweeper game for Windows."},
+   tr:{t:"Mayın Tarlası", d:"Windows için masaüstü Mayın Tarlası oyunu."}}
 ];
-const PROJ_TABS = {all:"All", software:"Software", research:"Competitions & Research", games:"Games"};
-const STATUS = {soon:"Coming soon", wip:"In progress"};
 
-/* ───────── Certificate categories (matched on English tags) ───────── */
+/* ═════════ CERTIFICATE CATEGORIES (matched on English tags) ═════════ */
 const CERT_CATS = [
-  {key:"sec",    name:"Cybersecurity",          match:["cyber","security","zero-trust"]},
-  {key:"soft",   name:"Software & AI",          match:["software","c#","git","api","json","ai","artificial intelligence","programming","data"]},
-  {key:"lead",   name:"Leadership & Community", match:["leadership","gdg","community","event"]},
-  {key:"def",    name:"Defense & Engineering",  match:["defense","roketsan","aselsan","engineering","automotive"]},
-  {key:"fin",    name:"Finance",                match:["finance","fintech"]},
-  {key:"career", name:"Career & Growth",        match:["career","soft skills","communication","networking","language","english"]}
+  {key:"sec",    match:["cyber","security","zero-trust"]},
+  {key:"soft",   match:["software","c#","git","api","json","ai","artificial intelligence","programming","data"]},
+  {key:"lead",   match:["leadership","gdg","community","event"]},
+  {key:"def",    match:["defense","roketsan","aselsan","engineering","automotive"]},
+  {key:"fin",    match:["finance","fintech"]},
+  {key:"career", match:["career","soft skills","communication","networking","language","english"]}
 ];
 const CERT_DIR = "sertifikalar", CERT_MAX = 60, CERT_PREVIEW = 6;
 const MONTHS = {ocak:"January",şubat:"February",mart:"March",nisan:"April",mayıs:"May",haziran:"June",temmuz:"July",ağustos:"August",eylül:"September",ekim:"October",kasım:"November",aralık:"December"};
 const MNUM = Object.fromEntries(Object.keys(MONTHS).map((k,i)=>[k,i+1]));
 
-/* ───────── Helpers & state ───────── */
+/* ═════════ HELPERS & STATE ═════════ */
 const store = {get(k){try{return localStorage.getItem(k)}catch{return null}}, set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $ = id => document.getElementById(id);
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lang = "en";   // site always opens in English
 let theme = store.get("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 let projCat = "all", certCat = "all", certs = [], showAll = false;
+const t = k => T[lang][k] ?? k;
 
-/* ───────── Theme ───────── */
-function applyTheme(){
-  document.documentElement.dataset.theme = theme;
-  document.querySelector("#themeBtn use").setAttribute("href", theme === "dark" ? "#i-sun" : "#i-moon");
+/* ═════════ LANGUAGE ═════════ */
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.title = lang === "tr" ? "Arda Akçay | Bilgisayar Mühendisliği & Siber Güvenlik" : "Arda Akçay | Computer Engineering & Cybersecurity";
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
+  document.querySelectorAll("[data-h]").forEach(el => el.innerHTML = t(el.dataset.h));
+  $("hint").textContent = t("hint");
+  renderExp(); renderProjects(); renderCertTabs(); renderCerts();
 }
-$("themeBtn").onclick = () => { theme = theme === "dark" ? "light" : "dark"; store.set("theme", theme); applyTheme(); };
 
-/* ───────── Clickable "Welcome" ───────── */
-const W1 = "Welcome", W2 = "I'm Arda Akçay 👋";
-let wState = 0, typing = null;
+/* ═════════ "WELCOME" TITLE: cycles every 5 s, click switches language ═════════ */
+let tIdx = 0, typing = null, cycle = null;
 function typeTo(text){
   clearInterval(typing);
-  const el = $("wText"), chars = Array.from(text);
+  const el = $("wText"), target = Array.from(text);
   let cur = Array.from(el.textContent);
+  if (reduceMotion){ el.textContent = text; return; }
   typing = setInterval(() => {
-    if (cur.length && cur.join("") !== chars.slice(0, cur.length).join("")) cur.pop();       // erase
-    else if (cur.length < chars.length) cur.push(chars[cur.length]);                         // type
+    if (cur.length && cur.join("") !== target.slice(0, cur.length).join("")) cur.pop();
+    else if (cur.length < target.length) cur.push(target[cur.length]);
     else return clearInterval(typing);
     el.textContent = cur.join("");
   }, 45);
 }
-function toggleWelcome(){
-  wState ^= 1;
-  typeTo(wState ? W2 : W1);
-  $("reveal").classList.toggle("open", !!wState);
-  $("hint").classList.add("gone");
+function startCycle(){
+  clearInterval(cycle);
+  cycle = setInterval(() => { tIdx = (tIdx + 1) % 2; typeTo(TITLES[lang][tIdx]); }, 5000);
 }
-$("welcome").onclick = toggleWelcome;
-$("welcome").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleWelcome(); } };
+function switchLang(){
+  lang = lang === "en" ? "tr" : "en";
+  applyLang();
+  typeTo(TITLES[lang][tIdx]);        // same phrase, other language
+  startCycle();                      // continue the 5 s rhythm from here
+}
+$("welcome").onclick = switchLang;
+$("welcome").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); switchLang(); } };
 
-/* ───────── Active nav link ───────── */
+/* ═════════ ANIMATED THEME SWITCH (falls, then ripples the new theme across the page) ═════════ */
+const sw = $("tswitch"), ripple = $("ripple");
+let animating = false;
+function applyTheme(){ document.documentElement.dataset.theme = theme; sw.setAttribute("aria-checked", theme === "dark"); }
+function toggleTheme(){
+  if (animating) return;
+  const next = theme === "dark" ? "light" : "dark";
+  if (reduceMotion){ theme = next; store.set("theme", theme); applyTheme(); return; }
+  animating = true;
+  const rect = sw.getBoundingClientRect();
+  sw.classList.add("falling");
+  setTimeout(() => {
+    ripple.style.left = (rect.left + rect.width / 2) + "px";
+    ripple.style.top = window.innerHeight + "px";
+    ripple.style.background = next === "dark" ? "#0b0d12" : "#fafafa";
+    ripple.style.transition = "transform 1s ease-in-out";
+    ripple.style.transform = `translate(-50%,-50%) scale(${Math.max(innerWidth, innerHeight) * 2.5})`;
+    setTimeout(() => {
+      theme = next; store.set("theme", theme); applyTheme();
+      sw.classList.remove("falling");
+      ripple.style.transition = "opacity .5s ease"; ripple.style.opacity = "0";
+      setTimeout(() => {
+        ripple.style.transition = "none"; ripple.style.transform = "translate(-50%,-50%) scale(0)"; ripple.style.opacity = "1";
+        animating = false;
+      }, 500);
+    }, 1000);
+  }, 800);
+}
+sw.onclick = toggleTheme;
+sw.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleTheme(); } };
+
+/* ═════════ ACTIVE NAV LINK ═════════ */
 const navLinks = [...document.querySelectorAll("#links a")];
 const io = new IntersectionObserver(entries => entries.forEach(en => {
   if (en.isIntersecting) navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
 }), {rootMargin:"-45% 0px -50% 0px"});
 ["top","about","exp","projects","certs","contact"].forEach(id => $(id) && io.observe($(id)));
 
-/* ───────── Experience ───────── */
+/* ═════════ EXPERIENCE ═════════ */
 function renderExp(){
-  $("tl").innerHTML = EXP.map(e => `
-    <div class="card"><div class="when">${esc(e.when)}${e.edu ? `<br><span class="tag">Education</span>` : ""}</div>
-    <div><h3>${esc(e.t)}</h3><div class="org">${esc(e.org)}</div><p>${esc(e.d)}</p></div></div>`).join("");
+  $("tl").innerHTML = EXP.map(e => { const L = e[lang]; return `
+    <div class="card"><div class="when">${esc(e.when[lang])}${e.edu ? `<br><span class="tag">${t("edu")}</span>` : ""}</div>
+    <div><h3>${esc(L.t)}</h3><div class="org">${esc(L.org)}</div><p>${esc(L.d)}</p></div></div>`; }).join("");
 }
 
-/* ───────── Projects ───────── */
+/* ═════════ PROJECTS ═════════ */
 function renderProjects(){
-  $("projTabs").innerHTML = Object.entries(PROJ_TABS).map(([k,v]) =>
-    `<button class="tab ${k===projCat?"on":""}" data-c="${k}">${v}</button>`).join("");
+  $("projTabs").innerHTML = ["all","software","research","games"].map(k =>
+    `<button class="tab ${k===projCat?"on":""}" data-c="${k}">${t("tab."+k)}</button>`).join("");
   document.querySelectorAll("#projTabs .tab").forEach(b => b.onclick = () => { projCat = b.dataset.c; renderProjects(); });
-  $("projGrid").innerHTML = PROJECTS.filter(p => projCat === "all" || p.cat === projCat).map(p => `
+  $("projGrid").innerHTML = PROJECTS.filter(p => projCat === "all" || p.cat === projCat).map(p => { const L = p[lang]; return `
     <article class="card proj ${p.status==="soon"?"soon":""}">
-      <div class="proj-top"><span class="emoji">${p.emoji}</span>${p.status ? `<span class="status ${p.status}">${STATUS[p.status]}</span>` : ""}</div>
-      <h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>
+      <div class="proj-top"><span class="emoji">${p.emoji}</span>${p.status ? `<span class="status ${p.status}">${t("st."+p.status)}</span>` : ""}</div>
+      <h3>${esc(L.t)}</h3><p>${esc(L.d)}</p>
       <div class="tags">${p.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>
-      ${p.link ? `<div class="proj-links"><a href="${encodeURI(p.link)}" ${p.linkType==="Download"?"download":""}>${p.linkType} →</a></div>` : ""}
-    </article>`).join("");
+      ${p.link ? `<div class="proj-links"><a href="${encodeURI(p.link)}" ${p.linkType==="download"?"download":""} ${/^https?:/.test(p.link)?'target="_blank" rel="noopener"':""}>${t("lnk."+p.linkType)} →</a></div>` : ""}
+    </article>`; }).join("");
   $("statProjects").textContent = PROJECTS.length;
 }
 
-/* ───────── Certificates ───────── */
+/* ═════════ CERTIFICATES ═════════ */
 const enDate = s => String(s||"").replace(/\p{L}+/gu, w => MONTHS[w.toLocaleLowerCase("tr")] || w);
 function dateScore(s){
   s = String(s||"").toLocaleLowerCase("tr");
@@ -431,17 +538,14 @@ function dateScore(s){
   const m = Object.keys(MNUM).find(k => s.includes(k));
   return +y[y.length-1] * 100 + (m ? MNUM[m] : 6);
 }
+const C = (c, f) => lang === "en" ? (c[f+"_en"] || c[f]) : c[f];
 async function loadCerts(){
   const res = await Promise.all(Array.from({length:CERT_MAX}, (_,i) => i+1).map(async i => {
     try{
       const r = await fetch(`${CERT_DIR}/${i}.json`); if (!r.ok) return null;
-      const j = await r.json();
-      const c = {
-        id:i, image:j.image || `${CERT_DIR}/${i}.png`, link:j.link, score:dateScore(j.date),
-        title:j.title_en || j.title, issuer:j.issuer_en || j.issuer, date:enDate(j.date),
-        desc:j.description_en || j.description, tags:j.tags_en || j.tags || []
-      };
-      const hay = c.tags.concat(c.title).join(" ").toLowerCase();
+      const c = await r.json();
+      c.id = i; c.image = c.image || `${CERT_DIR}/${i}.png`; c.score = dateScore(c.date);
+      const hay = (c.tags_en || c.tags || []).concat(c.title_en || c.title).join(" ").toLowerCase();
       c.cats = CERT_CATS.filter(k => k.match.some(m => hay.includes(m))).map(k => k.key);
       return c;
     }catch{ return null; }
@@ -452,37 +556,38 @@ async function loadCerts(){
   renderCertTabs(); renderCerts();
 }
 function renderCertTabs(){
-  const used = [{key:"all", name:"All"}, ...CERT_CATS.filter(k => certs.some(c => c.cats.includes(k.key)))];
-  $("certTabs").innerHTML = used.map(k => `<button class="tab ${k.key===certCat?"on":""}" data-c="${k.key}">${k.name}</button>`).join("");
+  if (!certs.length) return;
+  const used = ["all", ...CERT_CATS.map(k => k.key).filter(k => certs.some(c => c.cats.includes(k)))];
+  $("certTabs").innerHTML = used.map(k => `<button class="tab ${k===certCat?"on":""}" data-c="${k}">${t("c."+k)}</button>`).join("");
   document.querySelectorAll("#certTabs .tab").forEach(b => b.onclick = () => { certCat = b.dataset.c; showAll = false; renderCertTabs(); renderCerts(); });
 }
 function renderCerts(){
+  if (!certs.length) return;
   const grid = $("certGrid"), more = $("moreBtn");
-  if (!certs.length){ grid.innerHTML = `<div class="loading">No certificates found.</div>`; return; }
   const list = certs.filter(c => certCat === "all" || c.cats.includes(certCat));
-  grid.innerHTML = (showAll ? list : list.slice(0, CERT_PREVIEW)).map(c => `
+  grid.innerHTML = list.length ? (showAll ? list : list.slice(0, CERT_PREVIEW)).map(c => `
     <article class="card cert" data-id="${c.id}" tabindex="0">
-      <img src="${esc(c.image)}" alt="${esc(c.title)}" loading="lazy">
-      <div class="body"><h3>${esc(c.title)}</h3><div class="meta">${esc(c.issuer)} · ${esc(c.date)}</div></div>
-    </article>`).join("");
+      <img src="${esc(c.image)}" alt="${esc(C(c,"title"))}" loading="lazy">
+      <div class="body"><h3>${esc(C(c,"title"))}</h3><div class="meta">${esc(C(c,"issuer"))} · ${esc(lang==="en" ? enDate(c.date) : c.date)}</div></div>
+    </article>`).join("") : `<div class="loading">${t("cert.none")}</div>`;
   grid.querySelectorAll(".cert").forEach(el => {
     el.onclick = () => openCert(+el.dataset.id);
     el.onkeydown = e => { if (e.key === "Enter") openCert(+el.dataset.id); };
   });
   more.style.display = list.length > CERT_PREVIEW ? "" : "none";
-  more.textContent = showAll ? "Show less" : `Show all (${list.length})`;
+  more.textContent = showAll ? t("cert.less") : `${t("cert.more")} (${list.length})`;
 }
 $("moreBtn").onclick = () => { showAll = !showAll; renderCerts(); if (!showAll) $("certs").scrollIntoView(); };
 
-/* ───────── Modal ───────── */
+/* ═════════ MODAL ═════════ */
 const modal = $("modal");
 function openCert(id){
   const c = certs.find(x => x.id === id); if (!c) return;
-  $("mImg").src = c.image; $("mImg").alt = c.title;
-  $("mTitle").textContent = c.title;
-  $("mMeta").textContent = `${c.issuer} · ${c.date}`;
-  $("mDesc").textContent = c.desc || "";
-  $("mTags").innerHTML = c.tags.map(x => `<span class="tag">${esc(x)}</span>`).join("");
+  $("mImg").src = c.image; $("mImg").alt = C(c,"title");
+  $("mTitle").textContent = C(c,"title");
+  $("mMeta").textContent = `${C(c,"issuer")} · ${lang==="en" ? enDate(c.date) : c.date}`;
+  $("mDesc").textContent = C(c,"description") || "";
+  $("mTags").innerHTML = (C(c,"tags") || []).map(x => `<span class="tag">${esc(x)}</span>`).join("");
   if (c.link){ $("mLink").href = c.link; $("mLink").style.display = ""; } else $("mLink").style.display = "none";
   modal.classList.add("show"); document.body.style.overflow = "hidden";
 }
@@ -491,9 +596,10 @@ $("closeBtn").onclick = closeModal;
 modal.onclick = e => { if (e.target === modal) closeModal(); };
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
-/* ───────── Init ───────── */
+/* ═════════ INIT ═════════ */
 $("year").textContent = new Date().getFullYear();
-applyTheme(); renderExp(); renderProjects(); loadCerts();
+$("wText").textContent = TITLES[lang][0];
+applyTheme(); applyLang(); loadCerts(); startCycle();
 </script>
 </body>
 </html>
