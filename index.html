@@ -37,7 +37,7 @@ nav .wrap{display:flex;align-items:center;justify-content:center;height:60px}
 .links a{padding:7px 14px;border-radius:8px;font-size:.95rem;font-weight:500;color:var(--muted);transition:.15s}
 .links a:hover,.links a.active{color:var(--text);background:var(--surface-2)}
 .tools{display:flex;gap:6px;margin-left:8px}
-.tbtn{height:34px;min-width:34px;padding:0 10px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;cursor:pointer;font:600 .8rem inherit;display:flex;align-items:center;justify-content:center;gap:4px}
+.tbtn{height:34px;min-width:34px;padding:0 10px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;cursor:pointer;font-family:inherit;font-weight:600;font-size:.8rem;display:flex;align-items:center;justify-content:center;gap:4px}
 .tbtn:hover{border-color:var(--accent)}
 .menu-btn{display:none}
 
@@ -101,6 +101,16 @@ section{padding:56px 0}
 .tl .org{color:var(--accent);font-weight:600;font-size:.92rem}
 .tl p{color:var(--muted);font-size:.93rem;margin-top:6px}
 @media (max-width:640px){.tl .card{grid-template-columns:1fr;gap:4px}}
+.xbtn{margin-top:10px;background:none;border:none;padding:0;color:var(--accent);font-family:inherit;font-weight:600;font-size:.88rem;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.xbtn:hover{text-decoration:underline}
+.xbtn .arr{display:inline-block;transition:transform .25s}
+.xbtn.open .arr{transform:rotate(180deg)}
+.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;max-height:0;opacity:0;overflow:hidden;transition:max-height .45s ease,opacity .35s ease,margin .35s}
+.media.open{max-height:900px;opacity:1;margin-top:14px}
+.mitem{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface-2);cursor:pointer;transition:.15s;text-align:left;padding:0;font:inherit;color:inherit}
+.mitem:hover{border-color:var(--accent);transform:translateY(-2px)}
+.mitem img{width:100%;aspect-ratio:1.3;object-fit:contain;background:#161b26;display:block}
+.mitem span{display:block;padding:8px 10px;font-size:.8rem;font-weight:600}
 .hl{list-style:none;display:grid;gap:14px}
 .hl li{display:flex;gap:12px;align-items:flex-start}
 .hl .ic{width:36px;height:36px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
@@ -110,7 +120,7 @@ section{padding:56px 0}
 
 /* Projects */
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.tab{padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font:600 .88rem inherit;cursor:pointer}
+.tab{padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-family:inherit;font-weight:600;font-size:.88rem;cursor:pointer}
 .tab.on{background:var(--text);color:var(--bg);border-color:var(--text)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .proj{padding:22px;display:flex;flex-direction:column;gap:10px;transition:.15s}
@@ -326,7 +336,7 @@ const T = {
     "cert.sub":"Click a certificate to view and verify it.","cert.loading":"Loading certificates…","cert.none":"No certificates found.",
     "cert.verify":"Verify","cert.more":"Show all","cert.less":"Show less",
     "c.all":"All","c.sec":"Cybersecurity","c.soft":"Software & AI","c.lead":"Leadership & Community","c.def":"Defense & Engineering","c.fin":"Finance","c.career":"Career & Growth",
-    "edu":"Education",
+    "edu":"Education","x.more":"Show more","x.less":"Show less","x.pdf":"Open PDF",
     "contact.title":"Let's work together","contact.text":"Reach out for internships, projects or community events."
   },
   tr: {
@@ -345,7 +355,7 @@ const T = {
     "cert.sub":"Görmek ve doğrulamak için bir sertifikaya tıkla.","cert.loading":"Sertifikalar yükleniyor…","cert.none":"Sertifika bulunamadı.",
     "cert.verify":"Doğrula","cert.more":"Tümünü göster","cert.less":"Daha az göster",
     "c.all":"Tümü","c.sec":"Siber Güvenlik","c.soft":"Yazılım & AI","c.lead":"Liderlik & Topluluk","c.def":"Savunma & Mühendislik","c.fin":"Finans","c.career":"Kariyer & Gelişim",
-    "edu":"Eğitim",
+    "edu":"Eğitim","x.more":"Daha fazla","x.less":"Daha az","x.pdf":"PDF'i aç",
     "contact.title":"Birlikte çalışalım","contact.text":"Staj, proje veya topluluk etkinlikleri için bana ulaşabilirsin."
   }
 };
@@ -358,7 +368,15 @@ const EXP = [
    tr:{org:"Foton Team – Elektrikli Araç Takımı · Kayseri (Hibrit)", t:"Yazılım Birimi Üyesi", d:"TEKNOFEST / TÜBİTAK Verimlilik Elektrikli Araç Yarışları'nda yarışan Foton elektrikli araç takımının yazılım biriminde görev alıyorum. Takım geçen sezon Elektromobil kategorisinde 22. oldu."}},
   {when:{en:"2026 – Present",tr:"2026 – Devam ediyor"},
    en:{org:"AWS Student Builder Group – Kayseri University", t:"Founding Member & Audit Board Member", d:"Took part in founding and auditing the community; built real-time web apps with ASP.NET Core MVC and Firebase for its events."},
-   tr:{org:"AWS Student Builder Group – Kayseri Üniversitesi", t:"Kurucu Üye & Denetim Kurulu Üyesi", d:"Topluluğun kuruluş ve denetim süreçlerinde görev aldım; etkinlikler için ASP.NET Core MVC ve Firebase tabanlı gerçek zamanlı web uygulamaları geliştirdim."}},
+   tr:{org:"AWS Student Builder Group – Kayseri Üniversitesi", t:"Kurucu Üye & Denetim Kurulu Üyesi", d:"Topluluğun kuruluş ve denetim süreçlerinde görev aldım; etkinlikler için ASP.NET Core MVC ve Firebase tabanlı gerçek zamanlı web uygulamaları geliştirdim."},
+   media:[
+     {img:"aws/founding-member.jpg", link:"aws/founding-member.pdf",
+      en:{t:"Founding Member Certificate", d:"Certificate from AWS Student Builder Groups recognizing me as a founding member of the AWS Student Builder Group at Kayseri University."},
+      tr:{t:"Kurucu Üye Sertifikası", d:"AWS Student Builder Groups tarafından, Kayseri Üniversitesi AWS Student Builder Group'un kurucu üyesi olduğumu belgeleyen sertifika."}},
+     {img:"aws/core-team-badge.png",
+      en:{t:"Core Team Member Badge", d:"Official AWS Student Builder Group core team member badge."},
+      tr:{t:"Core Team Üyesi Rozeti", d:"AWS Student Builder Group resmi çekirdek ekip üyesi rozeti."}}
+   ]},
   {when:{en:"2024 – 2026",tr:"2024 – 2026"},
    en:{org:"Google Developer Groups on Campus – Kayseri University", t:"Technical Team (Core Team)", d:"Helped organize technical workshops, seminars and community events; gave talks on current technologies such as Gemini and Google AI Studio."},
    tr:{org:"Google Developer Groups on Campus – Kayseri Üniversitesi", t:"Teknik Ekip (Core Team)", d:"Teknik atölyeler, seminerler ve topluluk etkinliklerinin organizasyonunda görev aldım; Gemini ve Google AI Studio gibi güncel teknolojiler üzerine sunumlar yaptım."}},
@@ -510,9 +528,20 @@ const io = new IntersectionObserver(entries => entries.forEach(en => {
 
 /* ═════════ EXPERIENCE ═════════ */
 function renderExp(){
-  $("tl").innerHTML = EXP.map(e => { const L = e[lang]; return `
+  $("tl").innerHTML = EXP.map((e,i) => { const L = e[lang]; return `
     <div class="card"><div class="when">${esc(e.when[lang])}${e.edu ? `<br><span class="tag">${t("edu")}</span>` : ""}</div>
-    <div><h3>${esc(L.t)}</h3><div class="org">${esc(L.org)}</div><p>${esc(L.d)}</p></div></div>`; }).join("");
+    <div><h3>${esc(L.t)}</h3><div class="org">${esc(L.org)}</div><p>${esc(L.d)}</p>
+    ${e.media ? `<button class="xbtn" data-i="${i}"><span>${t("x.more")} (${e.media.length})</span><span class="arr">▾</span></button>
+      <div class="media" id="media${i}">${e.media.map((m,j) => `
+        <button class="mitem" data-i="${i}" data-j="${j}"><img src="${esc(m.img)}" alt="${esc(m[lang].t)}" loading="lazy"><span>${esc(m[lang].t)}</span></button>`).join("")}
+      </div>` : ""}
+    </div></div>`; }).join("");
+  document.querySelectorAll("#tl .xbtn").forEach(b => b.onclick = () => {
+    const open = $("media" + b.dataset.i).classList.toggle("open");
+    b.classList.toggle("open", open);
+    b.firstElementChild.textContent = open ? t("x.less") : `${t("x.more")} (${EXP[b.dataset.i].media.length})`;
+  });
+  document.querySelectorAll("#tl .mitem").forEach(b => b.onclick = () => openMedia(EXP[b.dataset.i].media[b.dataset.j]));
 }
 
 /* ═════════ PROJECTS ═════════ */
@@ -588,7 +617,16 @@ function openCert(id){
   $("mMeta").textContent = `${C(c,"issuer")} · ${lang==="en" ? enDate(c.date) : c.date}`;
   $("mDesc").textContent = C(c,"description") || "";
   $("mTags").innerHTML = (C(c,"tags") || []).map(x => `<span class="tag">${esc(x)}</span>`).join("");
-  if (c.link){ $("mLink").href = c.link; $("mLink").style.display = ""; } else $("mLink").style.display = "none";
+  if (c.link){ $("mLink").href = c.link; $("mLink").lastElementChild.textContent = t("cert.verify"); $("mLink").style.display = ""; } else $("mLink").style.display = "none";
+  modal.classList.add("show"); document.body.style.overflow = "hidden";
+}
+function openMedia(m){
+  const L = m[lang];
+  $("mImg").src = m.img; $("mImg").alt = L.t;
+  $("mTitle").textContent = L.t; $("mMeta").textContent = "AWS Student Builder Group";
+  $("mDesc").textContent = L.d; $("mTags").innerHTML = "";
+  if (m.link){ $("mLink").href = m.link; $("mLink").lastElementChild.textContent = t("x.pdf"); $("mLink").style.display = ""; }
+  else $("mLink").style.display = "none";
   modal.classList.add("show"); document.body.style.overflow = "hidden";
 }
 function closeModal(){ modal.classList.remove("show"); document.body.style.overflow = ""; }
